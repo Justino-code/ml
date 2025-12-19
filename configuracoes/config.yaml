@@ -1,0 +1,68 @@
+# Configurações do projeto de análise de tosse
+
+dados:
+  estrutura:
+    diretorio_raiz: "dados"
+    subdiretorios:
+      brutos: "brutos"
+      processados: "processados"
+      metadados: "metadados"
+    classes:
+      - "bronquite"
+      - "pneumonia"
+      - "normal"
+  
+  arquivos:
+    rotulos: "rotulos.csv"
+    estatisticas: "metadados/estatisticas.json"
+    dataset_treino: "processados/dataset_treino.pt"
+    dataset_validacao: "processados/dataset_validacao.pt"
+    dataset_teste: "processados/dataset_teste.pt"
+  
+  formatos_suportados: [".wav", ".mp3", ".flac", ".m4a", ".ogg"]
+  
+  padroes_arquivo:
+    bronquite: "tosse_*_br*.wav"
+    pneumonia: "tosse_*_pn*.wav"
+    normal: "tosse_*_nm*.wav"
+
+preprocessamento:
+  normalizar: true
+  remover_ruido: true
+  taxa_amostragem: 16000
+  duracao_alvo: 3.0  # segundos
+  formato_saida: ".npy"
+  tamanho_fft: 2048
+  hop_length: 512
+  n_mfcc: 40
+  n_mels: 128
+
+modelo:
+  tipo: "CNN"
+  classes: ["bronquite", "pneumonia", "normal"]
+  altura_espectrograma: 128
+  largura_espectrograma: 128
+  canais_entrada: 1
+  mapeamento_classes:
+    bronquite: 0
+    pneumonia: 1
+    normal: 2
+
+treinamento:
+  epocas: 100
+  tamanho_lote: 32
+  taxa_aprendizagem: 0.001
+  divisao_treino: 0.7
+  divisao_validacao: 0.15
+  divisao_teste: 0.15
+  sementes_aleatorias: 42
+  equilibrio_classes: true
+  aumento_dados: true
+
+caminhos:
+  dados_brutos: "dados/brutos/"
+  dados_processados: "dados/processados/"
+  rotulos_csv: "dados/rotulos.csv"
+  modelo_salvo: "modelos_treinados/melhor_modelo.pth"
+  resultados: "resultados/"
+  logs: "resultados/logs/"
